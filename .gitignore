@@ -1,0 +1,8 @@
+# raw and processed data are too big for GitHub
+data/
+*.zip
+*.db
+
+# notebook checkpoints / python cache
+.ipynb_checkpoints/
+__pycache__/
