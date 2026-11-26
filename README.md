@@ -99,6 +99,12 @@ Keeping IDs as text then exposed a real inconsistency in the source: the file so
 3. **One month only.** September is a busy, mild month. Winter and summer patterns may differ.
 4. **Name collisions.** A few different station IDs share a name, so all joins and comparisons use `station_id`.
 
+## Project outcomes
+
+- Loaded and analysed **4,982,855 Citi Bike trips** (September 2026, ~970 MB) in SQLite, using CTEs, window functions, views and indexes to compute net bike flow for **2,434 stations** by day and hour.
+- Found and fixed a hidden data-quality issue: **66 stations** recorded under two ID spellings (e.g. `5980.10` vs `5980.1`), affecting **78,096 trip ends and 10,202 trip starts**, which had split single stations into two moving in opposite directions.
+- Identified a predictable commuter tide (**158** office stations fill in the morning and empty in the evening, **159** home stations do the reverse; **12 of the 15** worst morning-fill stations are also among the 15 worst evening-drain stations) and recommended a fixed daily truck cycle, presented in a Power BI dashboard.
+
 ## How to run
 
 ```bash
