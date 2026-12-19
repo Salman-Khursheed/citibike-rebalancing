@@ -40,4 +40,5 @@ ROLES = (RUNS_EMPTY, FILLS_UP, BALANCED)
 # Extracts the app reads
 STATIONS_PARQUET = ASSETS / "stations.parquet"
 HOURLY_PARQUET = ASSETS / "hourly_profile.parquet"
+SUMMARY_JSON = ASSETS / "summary.json"
 MAX_ASSETS_MB = 10

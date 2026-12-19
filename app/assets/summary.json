@@ -1,0 +1,9 @@
+{
+  "raw_trips": 4982855,
+  "clean_trips": 4981268,
+  "workdays": 21,
+  "weekend_holiday_days": 9,
+  "public_stations": 2434,
+  "office_pattern": 158,
+  "home_pattern": 159
+}

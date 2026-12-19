@@ -92,6 +92,12 @@ Keeping IDs as text then exposed a real inconsistency in the source: the file so
 
 ![Dashboard](dashboard/dashboard.png)
 
+## Web app
+
+A Streamlit app on top of the analysis: every public station on a map, coloured by whether it runs empty or fills up in the morning or evening peak, with a station search; one station's average net flow hour by hour, on workdays and weekends; the fixed daily truck plan with its 27 pilot stations; and the [data card](DATA_CARD.md).
+
+![Map of stations by morning role](images/app_map.jpg)
+
 ## Limitations
 
 1. **Net flow is a proxy, not a stock-out count.** The trip data has no dock capacity and no live bike counts, so a station losing 60 bikes may or may not actually hit zero. Joining the GBFS station status feed would measure real empty and full minutes.
@@ -116,9 +122,21 @@ pip install -r requirements.txt
 
 Notebook 04 takes about 10 minutes (it scans about 5M trips twice).
 
+The pipeline and the app (Python 3.12):
+
+```bash
+pip install -r requirements-dev.txt
+pip install -e . --no-deps
+python -m bikeshare.pipeline all     # DuckDB over the CSVs: clean, net flow, roles, write app/assets (about 10 seconds), check the numbers above
+streamlit run app/streamlit_app.py
+pytest
+```
+
+The pipeline reproduces the notebook results station for station and writes small Parquet extracts (under 1 MB), which are committed so the app runs without the raw data.
+
 ## Tools
 
-Python 3.12 (pandas, matplotlib), SQLite, Jupyter (VS Code), Power BI Desktop
+Python 3.12 (pandas, matplotlib), SQLite, Jupyter (VS Code), Power BI Desktop; for the web app: DuckDB, Typer, Streamlit, pydeck, Altair, pytest
 
 ---
 *Author: Salman Khursheed. [GitHub](https://github.com/Salman-Khursheed)*
