@@ -3,7 +3,9 @@
     python -m bikeshare.collect --out <folder>
 
 Writes <folder>/daily/YYYY-MM-DD.csv (New York date), one row per pilot station:
-snapshots seen and how many of them were empty, full or out of service. Only these
+snapshots seen, and minutes empty, full or out of service. Each snapshot stands for the
+15-minute interval it was taken for, so minutes = matching snapshots x 15; when GitHub skips a
+run the day has fewer snapshots and the minutes are a floor (see `snapshots`). Only these
 derived counts are kept, never a copy of the feed. A snapshot whose feed time was
 already counted is skipped, so a retried run does not count twice.
 
@@ -22,15 +24,17 @@ from zoneinfo import ZoneInfo
 
 from bikeshare import config, gbfs
 
+INTERVAL_MIN = 15  # the workflow's schedule
+
 FIELDS = [
     "station_id",
     "station_name",
     "pilot",
     "snapshots",
-    "empty",
-    "full",
-    "out_of_service",
-    "not_in_feed",
+    "minutes_empty",
+    "minutes_full",
+    "minutes_out_of_service",
+    "snapshots_not_in_feed",
     "first_feed_time_utc",
     "last_feed_time_utc",
 ]
@@ -64,18 +68,18 @@ def update(out: Path, snap: gbfs.Snapshot, pilots: list[dict]) -> tuple[Path, bo
             "station_id": p["station_id"],
             "station_name": p["station_name"],
             "pilot": p["pilot"],
-            **{k: 0 for k in ("snapshots", "empty", "full", "out_of_service", "not_in_feed")},
+            **{k: 0 for k in FIELDS[3:8]},
             "first_feed_time_utc": stamp,
         }
         s = gbfs.state(snap.stations.get(p["station_id"]))
         r["snapshots"] = int(r["snapshots"]) + 1
-        for key, hit in (
-            ("empty", gbfs.EMPTY),
-            ("full", gbfs.FULL),
-            ("out_of_service", gbfs.OFFLINE),
-            ("not_in_feed", gbfs.MISSING),
+        for key, hit, step in (
+            ("minutes_empty", gbfs.EMPTY, INTERVAL_MIN),
+            ("minutes_full", gbfs.FULL, INTERVAL_MIN),
+            ("minutes_out_of_service", gbfs.OFFLINE, INTERVAL_MIN),
+            ("snapshots_not_in_feed", gbfs.MISSING, 1),
         ):
-            r[key] = int(r[key]) + (s == hit)
+            r[key] = int(r[key]) + step * (s == hit)
         r["last_feed_time_utc"] = stamp
         rows[p["station_id"]] = r
     path.parent.mkdir(parents=True, exist_ok=True)

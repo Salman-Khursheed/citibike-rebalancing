@@ -73,9 +73,17 @@ gives **2,434 public stations**.
   if the feed does not answer.
 - **Collector:** a GitHub Action at 7, 22, 37 and 52 minutes past each hour adds one snapshot to
   `daily/YYYY-MM-DD.csv` (New York date) on the `gbfs-data` branch: per pilot station, snapshots
-  taken and how many found it empty, full, out of service or missing from the feed. A snapshot
-  whose feed time was already counted is skipped. The policy does not allow publishing the feed
-  as a stand-alone dataset, so no copy of the feed itself is stored, only these counts.
+  seen, minutes empty, minutes full and minutes out of service (each snapshot counts for its
+  15-minute interval), and snapshots in which the station was missing from the feed. A snapshot
+  whose feed time was already counted is skipped. The feed is read in memory and never written to
+  disk or git, so no copy of it exists in the repository or its history.
+- **Licence basis:** the NYCBS Data Use Policy lets anyone access, analyze and use the data and
+  "distribute in your product or service"; the live page does that. Section 2(b) forbids
+  publishing the data "as a stand-alone dataset", but allows it as source material in
+  non-commercial analyses. The `gbfs-data` branch therefore holds only daily summaries derived
+  for 27 stations, the input to this non-commercial analysis, not the feed. The pages credit
+  the feed, link the policy, and state that the project is not affiliated with or endorsed by
+  Citi Bike or Lyft (section 2(g)).
 - **Limits of the collector:** GitHub runs scheduled jobs late under load and sometimes drops
   them, so the number of snapshots per day varies; divide by `snapshots`, never assume 96. A
   15-minute snapshot can miss a station that empties and refills in between. GitHub turns off

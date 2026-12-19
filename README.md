@@ -101,7 +101,7 @@ Keeping IDs as text then exposed a real inconsistency in the source: the file so
 
 A Streamlit app on top of the analysis: every public station on a map, coloured by whether it runs empty or fills up in the morning or evening peak, with a station search; one station's average net flow hour by hour, on workdays and weekends; the fixed daily truck plan with its 27 pilot stations; which of those pilot stations are empty or full right now, read from Citi Bike's live GBFS feed; and the [data card](DATA_CARD.md).
 
-A scheduled GitHub Action reads the same feed every 15 minutes and adds the result to daily counts per pilot station (snapshots taken, and how many found it empty, full or out of service) on the [`gbfs-data`](https://github.com/Salman-Khursheed/citibike-rebalancing/tree/gbfs-data) branch. Only these derived counts are kept, not copies of the feed. After a few weeks they measure the real cost of the imbalance: minutes empty or full per day, the number the truck plan should be judged by.
+A scheduled GitHub Action reads the same feed every 15 minutes and adds the result to daily summaries per pilot station (snapshots seen, minutes empty, minutes full) on the [`gbfs-data`](https://github.com/Salman-Khursheed/citibike-rebalancing/tree/gbfs-data) branch. Only these derived counts are kept, not copies of the feed. After a few weeks they measure the real cost of the imbalance: minutes empty or full per day, the number the truck plan should be judged by.
 
 Live: [citibike-rebalancing-demo.streamlit.app](https://citibike-rebalancing-demo.streamlit.app).
 

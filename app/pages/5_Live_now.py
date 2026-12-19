@@ -133,6 +133,7 @@ with right:
         '</span><span class="pilot"><i></i>Not in service or not in the feed</span></p>'
     )
 st.caption(
-    "Live data from Citi Bike's public GBFS feed, used under the NYCBS Data Use Policy. "
+    "Live data: Citi Bike's public [GBFS feed](https://citibikenyc.com/system-data), "
+    "used under the [NYCBS Data Use Policy](https://citibikenyc.com/data-sharing-policy). "
     "This app is not affiliated with or endorsed by Citi Bike or Lyft."
 )

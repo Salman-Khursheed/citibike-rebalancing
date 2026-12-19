@@ -35,9 +35,10 @@ def test_counts_accumulate_per_station(tmp_path):
     assert added
     rows = read(path)
     assert path.name == "2026-12-19.csv"
-    assert rows["6560.01"]["snapshots"] == "2" and rows["6560.01"]["full"] == "1"
-    assert rows["5980.10"]["empty"] == "1"
-    assert rows["5886.13"]["not_in_feed"] == "2"
+    assert rows["6560.01"]["snapshots"] == "2" and rows["6560.01"]["minutes_full"] == "15"
+    assert rows["6560.01"]["minutes_empty"] == "0"
+    assert rows["5980.10"]["minutes_empty"] == "15"
+    assert rows["5886.13"]["snapshots_not_in_feed"] == "2"
     assert list(rows["6560.01"]) == collect.FIELDS  # derived counts only, no feed fields
 
 
