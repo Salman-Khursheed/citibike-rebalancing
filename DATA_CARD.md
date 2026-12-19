@@ -56,6 +56,32 @@ gives **2,434 public stations**.
 - **One month.** September only; the pattern should be checked against other seasons.
 - **Weather and events** are not modelled; any unusual day sits inside the averages.
 
+## Live feed
+
+- **Source:** Citi Bike's public GBFS 2.3 feed, discovered at
+  `https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json` (linked from the
+  [system data page](https://citibikenyc.com/system-data)); no key needed, refreshed every 60
+  seconds. Used under the [NYCBS Data Use Policy](https://citibikenyc.com/data-sharing-policy).
+  This project is not affiliated with or endorsed by Citi Bike or Lyft.
+- **Joining it to the trip data:** the feed's `short_name` is the trip data's station ID
+  (`6560.01`); its own `station_id` is an internal code. On December 19, 2026, `short_name`
+  matched 2,411 of the 2,434 public stations (99.1%) and 26 of the 27 pilot stations.
+  `E 20 St & FDR Dr` (`5886.13`) is no longer in the feed.
+- **Empty** = installed and in service with no bike to rent; **full** = no free dock.
+  A station not installed, not renting or not taking returns counts as out of service.
+- **Live now page:** reads the feed when it is opened, at most once a minute, and says so plainly
+  if the feed does not answer.
+- **Collector:** a GitHub Action at 7, 22, 37 and 52 minutes past each hour adds one snapshot to
+  `daily/YYYY-MM-DD.csv` (New York date) on the `gbfs-data` branch: per pilot station, snapshots
+  taken and how many found it empty, full, out of service or missing from the feed. A snapshot
+  whose feed time was already counted is skipped. The policy does not allow publishing the feed
+  as a stand-alone dataset, so no copy of the feed itself is stored, only these counts.
+- **Limits of the collector:** GitHub runs scheduled jobs late under load and sometimes drops
+  them, so the number of snapshots per day varies; divide by `snapshots`, never assume 96. A
+  15-minute snapshot can miss a station that empties and refills in between. GitHub turns off
+  schedules in public repositories after 60 days without activity; `gh workflow enable` turns
+  it back on.
+
 ## Files the app reads
 
 | File | Contents |
@@ -63,3 +89,4 @@ gives **2,434 public stations**.
 | `app/assets/stations.parquet` | One row per public station: ID (text), name, coordinates, trip ends, morning and evening net, share of workdays in each direction, roles, pattern, pilot group and list ranks |
 | `app/assets/hourly_profile.parquet` | Station x day type x hour: average departures, arrivals and net per day |
 | `app/assets/summary.json` | Trip and station counts from the last pipeline run |
+| `app/assets/pilot_stations.json` | The 27 pilot stations (ID, name, group, coordinates), for the Live now page and the collector |

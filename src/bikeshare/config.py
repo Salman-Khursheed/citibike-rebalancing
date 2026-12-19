@@ -42,3 +42,13 @@ STATIONS_PARQUET = ASSETS / "stations.parquet"
 HOURLY_PARQUET = ASSETS / "hourly_profile.parquet"
 SUMMARY_JSON = ASSETS / "summary.json"
 MAX_ASSETS_MB = 10
+
+# Live feed (GBFS 2.3). Official discovery URL, linked from https://citibikenyc.com/system-data.
+# Data use: NYCBS Data Use Policy, https://citibikenyc.com/data-sharing-policy
+GBFS_DISCOVERY = "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json"
+GBFS_TIMEOUT_S = 8
+GBFS_LANGUAGE = "en"
+# The 27 pilot stations, for the live page and the collector (written by the pipeline)
+PILOT_JSON = ASSETS / "pilot_stations.json"
+# The collector keeps only derived daily counts per pilot station, dated in New York time
+COLLECTOR_TZ = "America/New_York"

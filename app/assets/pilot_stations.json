@@ -1,0 +1,191 @@
+[
+ {
+  "station_id": "6765.01",
+  "station_name": "12 Ave & W 40 St",
+  "pilot": "Home",
+  "lat": 40.76087502000088,
+  "lon": -74.00277668000061
+ },
+ {
+  "station_id": "5659.05",
+  "station_name": "E 10 St & Ave A",
+  "pilot": "Home",
+  "lat": 40.727407940000475,
+  "lon": -73.98142005999928
+ },
+ {
+  "station_id": "5659.11",
+  "station_name": "E 11 St & Ave B",
+  "pilot": "Home",
+  "lat": 40.72746420692412,
+  "lon": -73.97950418293476
+ },
+ {
+  "station_id": "5779.09",
+  "station_name": "E 13 St & Ave A",
+  "pilot": "Home",
+  "lat": 40.729667293929964,
+  "lon": -73.98067966103554
+ },
+ {
+  "station_id": "5553.10",
+  "station_name": "E 2 St & Ave A",
+  "pilot": "Home",
+  "lat": 40.72307749068642,
+  "lon": -73.98583620786667
+ },
+ {
+  "station_id": "5515.02",
+  "station_name": "E 2 St & Ave B",
+  "pilot": "Home",
+  "lat": 40.722174440000536,
+  "lon": -73.98368778999976
+ },
+ {
+  "station_id": "5476.03",
+  "station_name": "E 2 St & Ave C",
+  "pilot": "Home",
+  "lat": 40.72087359999994,
+  "lon": -73.98085795000017
+ },
+ {
+  "station_id": "5886.13",
+  "station_name": "E 20 St & FDR Dr",
+  "pilot": "Home",
+  "lat": 40.73320862652296,
+  "lon": -73.97568136469872
+ },
+ {
+  "station_id": "5584.04",
+  "station_name": "E 6 St & Ave B",
+  "pilot": "Home",
+  "lat": 40.72453734000008,
+  "lon": -73.98185424000052
+ },
+ {
+  "station_id": "5584.05",
+  "station_name": "E 7 St & Ave B",
+  "pilot": "Home",
+  "lat": 40.72512852411547,
+  "lon": -73.98131668567657
+ },
+ {
+  "station_id": "6230.04",
+  "station_name": "FDR Drive & E 35 St",
+  "pilot": "Home",
+  "lat": 40.74421900000015,
+  "lon": -73.9712121399996
+ },
+ {
+  "station_id": "5335.07",
+  "station_name": "Grand St & Samuel Dickstein Plaza",
+  "pilot": "Home",
+  "lat": 40.715118719964664,
+  "lon": -73.98417055606842
+ },
+ {
+  "station_id": "7183.03",
+  "station_name": "Riverside Blvd & W 67 St",
+  "pilot": "Home",
+  "lat": 40.77750702754795,
+  "lon": -73.98888587951659
+ },
+ {
+  "station_id": "6756.01",
+  "station_name": "W 43 St & 10 Ave",
+  "pilot": "Home",
+  "lat": 40.76009437000063,
+  "lon": -73.99461843000127
+ },
+ {
+  "station_id": "6756.05",
+  "station_name": "W 44 St & 11 Ave",
+  "pilot": "Home",
+  "lat": 40.76200899999918,
+  "lon": -73.99697500000033
+ },
+ {
+  "station_id": "6822.09",
+  "station_name": "1 Ave & E 68 St",
+  "pilot": "Office",
+  "lat": 40.76500525000025,
+  "lon": -73.95818491000166
+ },
+ {
+  "station_id": "6492.08",
+  "station_name": "9 Ave & W 33 St",
+  "pilot": "Office",
+  "lat": 40.75256800000053,
+  "lon": -73.99676500000076
+ },
+ {
+  "station_id": "6173.08",
+  "station_name": "Broadway & W 25 St",
+  "pilot": "Office",
+  "lat": 40.74286877312096,
+  "lon": -73.98918628692627
+ },
+ {
+  "station_id": "4804.02",
+  "station_name": "Dock 72 Way & Market St",
+  "pilot": "Office",
+  "lat": 40.69985000000028,
+  "lon": -73.97140999999958
+ },
+ {
+  "station_id": "6474.11",
+  "station_name": "E 40 St & 5 Ave",
+  "pilot": "Office",
+  "lat": 40.75206230700058,
+  "lon": -73.98163240430024
+ },
+ {
+  "station_id": "6432.11",
+  "station_name": "E 40 St & Park Ave",
+  "pilot": "Office",
+  "lat": 40.750756000000436,
+  "lon": -73.97832599999902
+ },
+ {
+  "station_id": "6498.10",
+  "station_name": "E 47 St & 2 Ave",
+  "pilot": "Office",
+  "lat": 40.75323098000056,
+  "lon": -73.97032516999909
+ },
+ {
+  "station_id": "6584.12",
+  "station_name": "E 47 St & Park Ave",
+  "pilot": "Office",
+  "lat": 40.755102669999935,
+  "lon": -73.97498695999961
+ },
+ {
+  "station_id": "5470.10",
+  "station_name": "Greenwich St & Hubert St",
+  "pilot": "Office",
+  "lat": 40.72131900000019,
+  "lon": -74.01006500000024
+ },
+ {
+  "station_id": "5470.12",
+  "station_name": "North Moore St & Greenwich St",
+  "pilot": "Office",
+  "lat": 40.72019521437406,
+  "lon": -74.0103006362915
+ },
+ {
+  "station_id": "6432.08",
+  "station_name": "Park Ave & E 41 St",
+  "pilot": "Office",
+  "lat": 40.75158099999972,
+  "lon": -73.9779100000008
+ },
+ {
+  "station_id": "6578.01",
+  "station_name": "W 34 St & 11 Ave",
+  "pilot": "Office",
+  "lat": 40.7559415900003,
+  "lon": -74.00211629999997
+ }
+]
