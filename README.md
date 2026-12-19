@@ -1,5 +1,10 @@
 # Citi Bike Rebalancing Analysis (NYC, September 2026)
 
+[![Try it live](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://citibike-rebalancing-demo.streamlit.app)
+[![CI](https://github.com/Salman-Khursheed/citibike-rebalancing/actions/workflows/ci.yml/badge.svg)](https://github.com/Salman-Khursheed/citibike-rebalancing/actions/workflows/ci.yml)
+
+**Try it live:** [citibike-rebalancing-demo.streamlit.app](https://citibike-rebalancing-demo.streamlit.app) (the app sleeps when unused and takes about 30 seconds to wake).
+
 **Question:** Which Citi Bike stations run out of bikes or fill up every workday, when does it happen, and where should rebalancing trucks move bikes?
 
 **Answer in one line:** The problem is a daily commuter tide. Office stations in Midtown, Flatiron and the Financial District/Tribeca gain 60-130 bikes every workday morning and lose them again every evening, while home stations in the East Village, Hell's Kitchen and the Upper West Side do the reverse. **12 of the 15 worst morning-fill stations are also among the 15 worst evening-drain stations**, so one daily round trip covers most of the problem.
@@ -95,6 +100,8 @@ Keeping IDs as text then exposed a real inconsistency in the source: the file so
 ## Web app
 
 A Streamlit app on top of the analysis: every public station on a map, coloured by whether it runs empty or fills up in the morning or evening peak, with a station search; one station's average net flow hour by hour, on workdays and weekends; the fixed daily truck plan with its 27 pilot stations; and the [data card](DATA_CARD.md).
+
+Live: [citibike-rebalancing-demo.streamlit.app](https://citibike-rebalancing-demo.streamlit.app).
 
 ![Map of stations by morning role](images/app_map.jpg)
 
