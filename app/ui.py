@@ -17,7 +17,7 @@ ROOT = APP.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from bikeshare import config  # noqa: E402
+from bikeshare import config, gbfs  # noqa: E402
 
 # Almanac tokens as hex, for Altair and pydeck (neither reads oklch). Source values in style.css.
 INK = "#060e15"
@@ -59,6 +59,23 @@ def hourly() -> pd.DataFrame:
 
 
 @st.cache_data
+def pilot() -> pd.DataFrame:
+    return pd.read_json(config.PILOT_JSON, dtype={"station_id": str})
+
+
+@st.cache_data(ttl=60, show_spinner="Reading the live feed")
+def live() -> dict:
+    """One live snapshot, kept for 60 seconds (the feed's own refresh time).
+
+    Returns {"ok": True, "snapshot": ...} or {"ok": False, "error": ...}; never raises.
+    """
+    try:
+        return {"ok": True, "snapshot": gbfs.fetch()}
+    except gbfs.GbfsError as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+@st.cache_data
 def summary() -> dict:
     return json.loads(config.SUMMARY_JSON.read_text(encoding="utf-8"))
 
@@ -70,6 +87,13 @@ def station_label(row: pd.Series) -> str:
 def signed(x: float, digits: int = 1) -> str:
     """+53.1 / -72.5 with a true minus sign."""
     return f"{x:+.{digits}f}".replace("-", "\u2212")
+
+
+def minutes_ago(minutes: float) -> str:
+    n = round(minutes)
+    if n < 1:
+        return "Less than a minute ago."
+    return f'<span class="num">{n}</span> minute{"s" if n != 1 else ""} ago.'
 
 
 def key_html(pilot: bool = False) -> str:
@@ -153,15 +177,22 @@ def station_map(df: pd.DataFrame, peak: str, highlight: pd.DataFrame | None = No
     )
 
 
-def ledger(rows: list[dict], columns: list[tuple[str, str, bool]], point=None, small=None) -> str:
-    """A printed table. columns: (key, heading, is_number). `point`/`small`: row predicates."""
+def ledger(
+    rows: list[dict], columns: list[tuple[str, str, bool]], point=None, small=None, fill=None
+) -> str:
+    """A printed table. columns: (key, heading, is_number). point/fill/small: row predicates."""
     head = "".join(
         f'<th class="num">{escape(h)}</th>' if num else f"<th>{escape(h)}</th>"
         for _, h, num in columns
     )
     body = []
     for r in rows:
-        cls = "point" if point and point(r) else "small" if small and small(r) else ""
+        cls = (
+            "point" if point and point(r)
+            else "fill" if fill and fill(r)
+            else "small" if small and small(r)
+            else ""
+        )  # fmt: skip
         cells = "".join(
             f'<td class="num">{escape(str(r[k]))}</td>' if num else f"<td>{escape(str(r[k]))}</td>"
             for k, _, num in columns

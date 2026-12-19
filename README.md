@@ -99,7 +99,9 @@ Keeping IDs as text then exposed a real inconsistency in the source: the file so
 
 ## Web app
 
-A Streamlit app on top of the analysis: every public station on a map, coloured by whether it runs empty or fills up in the morning or evening peak, with a station search; one station's average net flow hour by hour, on workdays and weekends; the fixed daily truck plan with its 27 pilot stations; and the [data card](DATA_CARD.md).
+A Streamlit app on top of the analysis: every public station on a map, coloured by whether it runs empty or fills up in the morning or evening peak, with a station search; one station's average net flow hour by hour, on workdays and weekends; the fixed daily truck plan with its 27 pilot stations; which of those pilot stations are empty or full right now, read from Citi Bike's live GBFS feed; and the [data card](DATA_CARD.md).
+
+A scheduled GitHub Action reads the same feed every 15 minutes and adds the result to daily summaries per pilot station (snapshots seen, minutes empty, minutes full) on the [`gbfs-data`](https://github.com/Salman-Khursheed/citibike-rebalancing/tree/gbfs-data) branch. Only these derived counts are kept, not copies of the feed. After a few weeks they measure the real cost of the imbalance: minutes empty or full per day, the number the truck plan should be judged by.
 
 Live: [citibike-rebalancing-demo.streamlit.app](https://citibike-rebalancing-demo.streamlit.app).
 
@@ -137,6 +139,7 @@ pip install -e . --no-deps
 python -m bikeshare.pipeline all     # DuckDB over the CSVs: clean, net flow, roles, write app/assets (about 10 seconds), check the numbers above
 streamlit run app/streamlit_app.py
 pytest
+PYTHONPATH=src python -m bikeshare.collect --out gbfs-out   # one live snapshot into daily counts (what the Action runs)
 ```
 
 The pipeline reproduces the notebook results station for station and writes small Parquet extracts (under 1 MB), which are committed so the app runs without the raw data.

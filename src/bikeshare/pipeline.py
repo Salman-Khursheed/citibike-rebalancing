@@ -77,6 +77,9 @@ def extract() -> None:
         "home_pattern": int((stations["pattern"] == "Home").sum()),
     }
     config.SUMMARY_JSON.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    pilot = stations[stations["pilot"] != ""].sort_values(["pilot", "station_name"])
+    pilot_rows = pilot[["station_id", "station_name", "pilot", "lat", "lon"]].to_dict("records")
+    config.PILOT_JSON.write_text(json.dumps(pilot_rows, indent=1) + "\n", encoding="utf-8")
     sizes = {p.name: p.stat().st_size / 1e6 for p in config.ASSETS.iterdir() if p.is_file()}
     typer.echo(f"wrote {', '.join(f'{k} {v:.2f} MB' for k, v in sizes.items())}")
 
