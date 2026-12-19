@@ -1,8 +1,24 @@
-# raw and processed data are too big for GitHub
+# Data: raw trip CSVs (about 970 MB), the SQLite database and processed exports are rebuilt locally
 data/
 *.zip
 *.db
 
-# notebook checkpoints / python cache
-.ipynb_checkpoints/
+# Python / Jupyter clutter
 __pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets: never committed
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
